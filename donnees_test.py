@@ -4,8 +4,6 @@ quartiers = [
     {"id_quartier": 2, "nom_quartier": "Hassan"},
 ]
 
-
-
 stations = [
     {
         "code_station": "S1",
@@ -33,8 +31,6 @@ stations = [
     },
 ]
 
-
-
 lignes = [
     {
         "num_ligne": "1",
@@ -48,8 +44,6 @@ lignes = [
     },
 ]
 
-
-
 dessert = [
     {"num_ligne": "1", "code_station": "S1", "ordre_passage": 1},
     {"num_ligne": "1", "code_station": "S2", "ordre_passage": 2},
@@ -57,8 +51,6 @@ dessert = [
     {"num_ligne": "2", "code_station": "S3", "ordre_passage": 1},
     {"num_ligne": "2", "code_station": "S1", "ordre_passage": 2},
 ]
-
-
 
 vehicules = [
     {
@@ -98,8 +90,6 @@ vehicules = [
     },
 ]
 
-
-
 conducteur = [
     {
         "id_conducteur": 1,
@@ -117,16 +107,11 @@ conducteur = [
     },
 ]
 
-
-
-
 qualification = [
     {"id_conducteur": 1, "type_qualification": "bus"},
     {"id_conducteur": 1, "type_qualification": "tramway"},
     {"id_conducteur": 2, "type_qualification": "bus"},
 ]
-
-
 
 service = [
     {
@@ -164,8 +149,6 @@ service = [
     },
 ]
 
-
-
 incident = [
     {
         "id_incident": 1,
@@ -175,8 +158,6 @@ incident = [
         "statut": "declare"
     },
 ]
-
-
 
 maintenance = [
     {
@@ -212,6 +193,5 @@ maintenance = [
         "prestataire": "Garage test"
     },
 ]
-
 
 print("Donnees de test chargees sans erreur")
