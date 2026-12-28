@@ -6,6 +6,7 @@ from algos import (
     trier_lignes_par_frequentation,
     vehicules_maintenance_urgente,
     verifier_service,
+    rechercher_station,
 )
 
 
@@ -74,7 +75,39 @@ def lister_services():
     return fonctions.lister_services()
 
 
-if __name__ == "__main__":
-    print(stats_frequentation())
-    print(stats_retards())
-    print(retard_moyen_global())
+def lister_quartiers():
+    return [q["nom_quartier"] for q in fonctions.lister_quartiers()]
+
+
+def preparer_carte(ligne="Toutes", quartier="Tous", non_pmr=False, nom=""):
+    stations = fonctions.lister_stations()
+    trajets = []
+    codes = []
+    for l in fonctions.lister_lignes():
+        if ligne != "Toutes" and l["num_ligne"] != ligne:
+            continue
+        arrets = fonctions.lister_stations_de_ligne(l["num_ligne"])
+        chemin = []
+        for s in arrets:
+            chemin.append([s["longitude"], s["latitude"]])
+            codes.append(s["code_station"])
+        couleur = [0, 100, 200] if l["type_ligne"] == "bus" else [240, 140, 0]
+        trajets.append({"info": "Ligne " + l["num_ligne"], "path": chemin, "couleur": couleur})
+
+    points = []
+    for s in stations:
+        if ligne != "Toutes" and s["code_station"] not in codes:
+            continue
+        if quartier != "Tous" and s["nom_quartier"] != quartier:
+            continue
+        if non_pmr and s["pmr"] == 1:
+            continue
+        couleur = [0, 160, 80] if s["pmr"] == 1 else [220, 40, 40]
+        acces = "PMR" if s["pmr"] == 1 else "non PMR"
+        info = s["nom_station"] + " - " + s["nom_quartier"] + " - " + acces
+        points.append({**s, "couleur": couleur, "info": info})
+
+    trouvee = None
+    if nom:
+        trouvee = rechercher_station(stations, nom)
+    return points, trajets, trouvee

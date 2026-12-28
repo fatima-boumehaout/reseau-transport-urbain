@@ -401,3 +401,13 @@ def pourcentage_stations_pmr():
         return 0
 
     return resultat["accessibles"] * 100 / resultat["total"]
+
+    #fonction qui donne les stations d'une ligne dans l'ordre
+def lister_stations_de_ligne(num_ligne):
+    return lire_tout("""
+        SELECT s.*, d.ordre_passage
+        FROM dessert d
+        JOIN station s ON s.code_station = d.code_station
+        WHERE d.num_ligne = ?
+        ORDER BY d.ordre_passage
+    """, (num_ligne,))
