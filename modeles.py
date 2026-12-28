@@ -35,7 +35,13 @@ def construire_vehicules(lignes):
 def charger_vehicules():
     import fonctions  # fichier d'Ouarda
     return construire_vehicules(fonctions.lister_vehicules())
-
+''''
+ Quand le fichier d'Ouarda sera prêt en va modifier pour tester avec les vraies données
+if __name__ == "__main__":
+    for v in charger_vehicules():
+        v.afficher()
+ ''''
+ 
 if __name__ == "__main__":
     from donnees_test import vehicules
 
